@@ -14,5 +14,19 @@ fn main() {
 
     var repo2 = sql_orm::EntityRepo { .. };
     assert(sql_orm::save_entity(repo2, 10, 5, 0).ok && repo.vals[0] == 200);
+    // diagnostic coverage
+    assert(sql_orm::orm_diagnostic(0) == "ok");
+    assert(sql_orm::orm_diagnostic(1) == "invalid entity primary key");
+    assert(sql_orm::orm_diagnostic(2) == "optimistic lock version conflict");
+    assert(sql_orm::orm_diagnostic(99) == "repository capacity reached");
+    assert(sql_orm::orm_diagnostic(-1) == "repository capacity reached");
+    // edge coverage
+    let e_id = sql_orm::save_entity(repo, 0, 1, 0);
+    assert(!e_id.ok && e_id.rc == 1);
+    let e_ver = sql_orm::save_entity(repo, 99, 1, 1);
+    assert(!e_ver.ok && e_ver.rc == 2);
+    var full_r = sql_orm::EntityRepo { count: 32, .. };
+    let e_full = sql_orm::save_entity(full_r, 99, 1, 0);
+    assert(!e_full.ok && e_full.rc == 3);
     print("E2E OK");
 }
