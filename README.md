@@ -1,6 +1,6 @@
 # k-sql-orm
 
-K0619 · 实体持久化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0619 · 实体持久化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 乐观并发控制(OCC) ORM 实体存储，区分新增(version=0)与更新(version 精确匹配)，版本冲突拒绝覆盖。
 
@@ -11,7 +11,7 @@ K0619 · 实体持久化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import sql_orm;`：
 
 ```sh
-k add kense-labs/k-sql-orm --version "^0.1.0"
+k add kense-labs/k-sql-orm --version "^0.1.1"
 k lock
 k audit
 ```
