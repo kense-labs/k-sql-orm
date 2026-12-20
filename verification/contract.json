@@ -1,0 +1,8 @@
+{
+  "scope": "乐观并发控制(OCC) ORM 实体存储，区分新增(version=0)与更新(version 精确匹配)，版本冲突拒绝覆盖。",
+  "domain": "实体主键 0..2、已有版本 0..2 与提交版本 0..3 共 36 组持久化状态。",
+  "mutant": [
+    "        if repo.ver[pos] != expected_ver {",
+    "        if repo.ver[pos] > expected_ver {"
+  ]
+}
