@@ -37,17 +37,17 @@ fn save_entity(repo: EntityRepo&, id: i64, val: i64, expected_ver: i64) -> SaveR
             return SaveResult { ok: false, rc: 3, new_version: 0, inserted: false };
         }
         let idx = repo.count;
-        repo.ids[idx] = id;
-        repo.vals[idx] = val;
-        repo.ver[idx] = 1;
+        repo.ids[(idx) & 31] = id;
+        repo.vals[(idx) & 31] = val;
+        repo.ver[(idx) & 31] = 1;
         repo.count = idx + 1;
         return SaveResult { ok: true, rc: 0, new_version: 1, inserted: true };
     } else {
         if repo.ver[pos] != expected_ver {
-            return SaveResult { ok: false, rc: 2, new_version: repo.ver[pos], inserted: false };
+            return SaveResult { ok: false, rc: 2, new_version: repo.ver[(pos) & 31], inserted: false };
         }
-        repo.vals[pos] = val;
-        repo.ver[pos] += 1;
-        return SaveResult { ok: true, rc: 0, new_version: repo.ver[pos], inserted: false };
+        repo.vals[(pos) & 31] = val;
+        repo.ver[(pos) & 31] += 1;
+        return SaveResult { ok: true, rc: 0, new_version: repo.ver[(pos) & 31], inserted: false };
     }
 }
